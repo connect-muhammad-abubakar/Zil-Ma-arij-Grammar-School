@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate - Zil Ma'arij Grammar School</title>
+  <link rel="stylesheet" href="your-style.css" /> <!-- Replace with your existing CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .donation-section {
+      max-width: 600px;
+      margin: auto;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      background: var(--light-bg, #fff);
+      color: var(--dark-text, #222);
+    }
+
+    .donation-section h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .donation-section label,
+    .donation-section input,
+    .donation-section select {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .donation-section button {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #006a4e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .donation-section button:hover {
+      background-color: #004d36;
+    }
+
+    .donation-details {
+      margin-top: 2rem;
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .donation-details p {
+      margin: 0.4rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .donation-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="donation-section">
+    <h2>Support Our School</h2>
+    <form id="donationForm">
+      <label for="name">Your Name (optional)</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name">
+
+      <label for="purpose">Donation Purpose</label>
+      <select id="purpose" name="purpose" required>
+        <option value="">-- Select Purpose --</option>
+        <option value="Zakat">Zakat</option>
+        <option value="Sponsor a Student">Sponsor a Student</option>
+        <option value="General">General Donation</option>
+      </select>
+
+      <label for="amount">Amount (PKR)</label>
+      <input type="number" id="amount" name="amount" placeholder="Enter amount" required min="1">
+
+      <button type="submit">Donate via NayaPay</button>
+    </form>
+
+    <div class="donation-details">
+      <h3>Or donate manually:</h3>
+      <p><strong>NayaPay ID:</strong> alia6727172@nayapay</p>
+      <p><strong>Account Number:</strong> 03006727172</p>
+      <p><strong>IBAN:</strong> PK57NAYA1234503006727172</p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('donationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const purpose = encodeURIComponent(document.getElementById('purpose').value);
+      const amount = encodeURIComponent(document.getElementById('amount').value);
+      const name = encodeURIComponent(document.getElementById('name').value);
+
+      // Redirect to your NayaPay ID (change if direct URL handling updates)
+      const paymentUrl = `https://app.nayapay.com/u/alia6727172`;
+
+      window.open(paymentUrl, "_blank");
+    });
+  </script>
+
+</body>
+</html>
